@@ -369,6 +369,26 @@
       .nav-links { gap: 8px 12px; }
       .hero h1 { font-size: 1.72rem; }
     }
+
+    /* Two-column editorial sections: prevent squeezed text on phones */
+    .two-column-section > div { min-width: 0; }
+    @media (max-width: 700px) {
+      .two-column-section {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 24px !important;
+      }
+      .two-column-section > div {
+        flex: none !important;
+        width: 100% !important;
+        min-width: 0;
+      }
+      .two-column-section .quote-block {
+        max-width: 100%;
+        padding: 24px 20px;
+        border-radius: 24px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -427,7 +447,7 @@
     <!-- Почему мужчина-психолог -->
     <div class="section section-3">
       <div class="container">
-        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+        <div class="two-column-section" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
           <div style="flex:1"><i class="fas fa-user-check" style="font-size: 4rem; color:#CBB4A6;"></i><h3>Почему родители выбирают мужчину-психолога?</h3>
             <ul style="margin-top: 20px; list-style: none;">
               <li>✓ <strong>Меньше осуждения</strong> – больше фокуса на действии и решении.</li>
@@ -457,7 +477,7 @@
     <!-- Блок: Пространство для доверия (уютный офис) -->
     <div class="section section-8" id="office">
       <div class="container">
-        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+        <div class="two-column-section" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
           <div style="flex:1; text-align:center;">
             <img src="психолог в кабинете.jpg" alt="Уютный кабинет психолога" style="border-radius: 48px; width:100%; max-width: 420px; box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);">
           </div>
@@ -494,7 +514,7 @@
     <!-- Обо мне -->
     <div class="section section-6" id="about">
       <div class="container">
-        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+        <div class="two-column-section" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
           <div style="flex:1; text-align:center;">
             <img src="Психолог-1.png" style="border-radius: 48px; width:100%; max-width:300px; box-shadow: 0 12px 24px -8px rgba(0,0,0,0.1);" alt="Михаил Орлов">
           </div>
