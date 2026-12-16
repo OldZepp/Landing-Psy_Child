@@ -120,7 +120,7 @@
 
     /* Верхний блок с меню - закреплен */
     .fixed-nav {
-      position: fixed;
+      position: sticky;
       top: 0;
       left: 0;
       width: 100%;
@@ -347,6 +347,28 @@
       color: #2C3E44;
     }
     .section-note { color: #586860; text-align: center; font-size: .92rem; margin: 14px auto 24px; max-width: 700px; }
+
+    /* Mobile layout: header participates in document flow (sticky, not fixed).
+       Keep the hero completely visible under multi-line navigation. */
+    @media (max-width: 800px) {
+      .fixed-nav { position: sticky; top: 0; }
+      nav { padding: 12px 0; gap: 8px; }
+      .nav-links { gap: 8px 16px; margin-top: 4px; }
+      .nav-links a { font-size: 0.9rem; }
+      .section-1 { padding-top: 28px; }
+      .hero { gap: 28px; padding: 0 0 12px; }
+      .hero-content, .hero-image { width: 100%; min-width: 0; flex: none; }
+      .hero h1 { font-size: clamp(1.7rem, 7.3vw, 2.5rem); line-height: 1.17; overflow-wrap: normal; hyphens: none; }
+      .hero .btn { max-width: 100%; justify-content: center; padding: 13px 18px; text-align: center; }
+      .trust-sign { gap: 12px 20px; margin: 24px 0 8px; }
+      .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+      .section { scroll-margin-top: 128px; }
+    }
+    @media (max-width: 400px) {
+      .container { padding-left: 16px; padding-right: 16px; }
+      .nav-links { gap: 8px 12px; }
+      .hero h1 { font-size: 1.72rem; }
+    }
   </style>
 </head>
 <body>
